@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The bill, please.</title>
+  <meta name="description" content="A year of medical costs, estimated line by line on a receipt. Runs in your browser.">
+  <meta name="theme-color" content="#1b4dff">
+  <meta property="og:title" content="The bill, please.">
+  <meta property="og:description" content="A year of medical costs, estimated line by line on a receipt.">
+  <meta property="og:image" content="https://vasudevcodereaper.github.io/Insurance-Charge-Predictor/img/page.png">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231b4dff'/><path d='M9 5h14v21l-3.5-3-3.5 3-3.5-3-3.5 3z' fill='white'/><path d='M12 11h8M12 16h8' stroke='%231b4dff' stroke-width='2'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section class="counter">
+      <div class="order">
+        <header>
+          <span>Insurance Charge Predictor</span>
+          <a href="https://github.com/VasudevCodeReaper/Insurance-Charge-Predictor">Code on GitHub</a>
+        </header>
+        <h1>The bill, please.</h1>
+        <p class="intro">A year of medical costs in the US, estimated by a linear regression. That's a price list, really: seven prices, learned from 1,069 bills.</p>
+        <form id="form"></form>
+        <p class="bar" aria-hidden="true"><span>Total in US dollars</span><b id="bar"></b></p>
+      </div>
+
+      <div class="printer">
+        <div class="shadow">
+          <div class="receipt" id="receipt" aria-label="The estimated bill">
+            <p class="shop">Medical costs</p>
+            <p class="sub">1 person, 1 year, USA</p>
+            <div class="lines" id="lines"></div>
+            <p class="total"><span>Total</span><strong id="total"></strong></p>
+            <p class="currency">US dollars</p>
+            <p class="saved" id="saved"></p>
+            <p class="refund" id="refund">No refunds. A straight line doesn't know that a bill can't go below zero.</p>
+            <div class="barcode" id="barcode" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="check">
+      <div class="words">
+        <h2>268 bills it had never seen</h2>
+        <p>Each dot is a person. On the line, the estimate was perfect. Half of all estimates are within <b>$2,601</b> of the real bill.</p>
+        <p><b>Its blind spot:</b> smokers with a BMI from 30. Their bills are about $9,300 higher than it says. Adding up prices can't tell that two risks make each other worse.</p>
+        <ul class="legend"><li>Doesn't smoke</li><li class="smokes">Smokes</li></ul>
+      </div>
+      <figure id="chart"></figure>
+    </section>
+  </main>
+
+  <footer>
+    <span>The people in the data are made up, but realistic. Not a quote, and nothing you enter leaves this page.</span>
+    <a href="https://vasudevcodereaper.github.io">Vasudev Varshney</a>
+  </footer>
+
+  <script src="model.js"></script>
+  <script src="test.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

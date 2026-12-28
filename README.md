@@ -1,226 +1,50 @@
-# 🏥 Insurance Charge Predictor
+# The bill, please.
 
-<div align="center">
+A year of medical costs, line by line on a receipt. **[Try it in your browser](https://vasudevcodereaper.github.io/Insurance-Charge-Predictor/)**
 
-### Predict Medical Insurance Charges Using Machine Learning
+<a href="https://vasudevcodereaper.github.io/Insurance-Charge-Predictor/">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/VasudevCodeReaper/Insurance-Charge-Predictor/main/docs/img/page.png">
+    <img src="docs/img/film.webp" alt="A receipt prints a new line for smoking and the total jumps by 23,103 dollars">
+  </picture>
+</a>
 
-A Flask-based web application that estimates an individual's medical insurance charges using a **Linear Regression** model trained on demographic and lifestyle data.
+A linear regression sounds like maths, but it's a price list. This one has seven prices, learned from 1,069 bills. Change something and the receipt prints what it costs.
 
-**Live Demo:** https://insurance-charge-predictor-cfi3.onrender.com
+## How good is it?
 
-</div>
+Checked on 268 people it had never seen:
 
----
+| | |
+|---|---|
+| Differences between bills it explains | **81%** (R² 0.805) |
+| Half of its estimates are within | $2,601 of the real bill |
+| Average miss | $4,185 |
 
-## 📖 Overview
+It has a blind spot: smokers with a BMI from 30. Their bills average $42,977, it says $33,682. Adding up prices can't tell that two risks make each other worse.
 
-Insurance premiums are influenced by several personal and health-related factors. This project leverages **Machine Learning** to estimate medical insurance charges based on user inputs such as age, gender, BMI, number of children, smoking status, and region.
+## How it works
 
-The application follows an end-to-end Machine Learning workflow—from data preprocessing and feature engineering to model deployment—allowing users to receive predictions through an interactive web interface.
+- **The model** is a linear regression from scikit-learn, trained on the [Medical Cost dataset](https://www.kaggle.com/datasets/mirichoi0218/insurance): 1,337 made-up but realistic people in the US. All amounts are US dollars.
+- **The page** needs only the seven prices. `export.py` undoes the scaling and writes them to `docs/model.js`. The rest is quantity × price, like on any receipt.
+- **The API** in `app.py` answers the same question for other programs.
 
----
+## Run it
 
-## ✨ Features
-
-- 📊 Predicts insurance charges in real time
-- 🧹 Data preprocessing and feature engineering
-- ⚙️ Numerical feature scaling using StandardScaler
-- 🤖 Linear Regression model trained using Scikit-learn
-- 🌐 Responsive web interface built with HTML & CSS
-- 🚀 Flask backend for prediction serving
-- ☁️ Deployed on Render
-
----
-
-## 📊 Model Performance
-
-| Metric | Value |
-|--------|-------|
-| Algorithm | Linear Regression |
-| R² Score | **0.80** |
-| Deployment | Render |
-| Backend | Flask |
-| Frontend | HTML, CSS |
-
----
-
-## 🧠 Features Used
-
-The model predicts insurance charges using the following features:
-
-- Age
-- Gender
-- BMI
-- Number of Children
-- Smoking Status
-- Region
-
----
-
-## 🛠️ Tech Stack
-
-### Machine Learning
-- Python
-- Scikit-learn
-- NumPy
-
-### Backend
-- Flask
-- Gunicorn
-
-### Frontend
-- HTML5
-- CSS3
-
-### Deployment
-- Render
-
----
-
-## 📂 Project Structure
-
-```text
-Insurance-Charge-Predictor/
-│
-├── templates/
-│   └── index.html
-│
-├── app.py
-├── model.pkl
-├── scaler.pkl
-├── requirements.txt
-├── .gitignore
-├── LICENSE
-└── README.md
-```
-
----
-
-## ⚙️ Installation
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/VasudevCodeReaper/Insurance-Charge-Predictor.git
-```
-
-### 2. Navigate into the project
-
-```bash
-cd Insurance-Charge-Predictor
-```
-
-### 3. Create a virtual environment
-
-```bash
-python -m venv myenv
-```
-
-### 4. Activate the virtual environment
-
-#### Windows
-
-```bash
-myenv\Scripts\activate
-```
-
-#### Linux/macOS
-
-```bash
-source myenv/bin/activate
-```
-
-### 5. Install dependencies
+Open `docs/index.html`, that's all. For the API:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 6. Run the Flask application
-
 ```bash
 python app.py
 ```
 
-Visit
-
-```
-http://127.0.0.1:5000
+```bash
+curl -X POST http://127.0.0.1:5000/predict -H "Content-Type: application/json" -d '{"age": 41, "bmi": 28, "children": 2, "gender": "Female", "smoker": "No", "region": "Southeast"}'
 ```
 
----
+`python -m pytest` runs the tests, and `python measure.py insurance.csv` repeats the check above.
 
-## 🌐 Live Demo
-
-The application is deployed on Render.
-
-**https://insurance-charge-predictor-cfi3.onrender.com**
-
-> **Note:** The free Render instance may take 30–60 seconds to wake up after inactivity.
-
----
-
-## 📸 Application Preview
-
-> Add screenshots of your application here.
-
-Example:
-
-```
-images/
-├── homepage.png
-└── prediction.png
-```
-
-```markdown
-![Home Page](images/homepage.png)
-
-![Prediction](images/prediction.png)
-```
-
----
-
-## 🔮 Future Improvements
-
-- Implement Random Forest and XGBoost models for comparison
-- Improve prediction accuracy through advanced feature engineering
-- Add graphical data visualizations
-- Containerize the application using Docker
-- Store prediction history in a database
-- Implement user authentication
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome.
-
-If you would like to improve this project:
-
-1. Fork the repository
-2. Create a new branch
-3. Commit your changes
-4. Open a Pull Request
-
----
-
-## 📜 License
-
-This project is licensed under the **MIT License**.
-
----
-
-## 👨‍💻 Author
-
-**Vasudev Varshney**
-
-- GitHub: https://github.com/VasudevCodeReaper
-- LinkedIn: *(Add your LinkedIn profile here)*
-
----
-
-## ⭐ If you found this project useful
-
-Consider giving the repository a **Star ⭐**.
-
-It helps others discover the project and supports future development.
+MIT licence, made by [Vasudev Varshney](https://vasudevcodereaper.github.io).
