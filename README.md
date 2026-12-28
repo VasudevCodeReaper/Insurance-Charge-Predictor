@@ -15,7 +15,7 @@ A linear regression sounds like maths, but it's a price list. This one has seven
 
 Checked on 268 people it had never seen:
 
-| | |
+| What was checked | Result |
 |---|---|
 | Differences between bills it explains | **81%** (R² 0.805) |
 | Half of its estimates are within | $2,601 of the real bill |
